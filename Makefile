@@ -1,4 +1,4 @@
-.EXPORT_ALL_VARIABLES
+.EXPORT_ALL_VARIABLES:
 
 SHELL = /bin/bash
 PRGNAM=olsr-viz-lite
@@ -17,23 +17,24 @@ build:
 	echo 'The build target is a noop for this module.'
 
 install:
-	$(INSTALL) README $(DESTDIR)/usr/share/doc/olsr-viz
-	$(INSTALL) -d $(DESTDIR)/opt/olsr-viz-lite \
-		$(DESTDIR)/opt/olsr-viz-lite/cgi-bin \
-		$(DESTDIR)/opt/olsr-viz-lite/resources
-	$(INSTALL) index.html $(DESTDIR)/opt/olsr-viz-lite
-	$(INSTALL) olsr-viz.js $(DESTDIR)/opt/olsr-viz-lite/resources
-	$(INSTALL_DIR) olsr-viz $(DESTDIR)/opt/olsr-viz-lite/resources
-	$(INSTALL_EXEC) *.sh $(DESTDIR)/opt/olsr-viz-lite/cgi-bin
-	$(INSTALL_EXEC) self_serve.py $(DESTDIR)/opt/olsr-viz-lite
+	$(INSTALL) -d $(DESTDIR)/usr/share/olsr-viz-lite \
+		$(DESTDIR)/usr/share/olsr-viz-lite/cgi-bin \
+		$(DESTDIR)/usr/share/olsr-viz-lite/resources \
+		$(DESTDIR)/usr/share/doc/olsr-viz-lite
+	$(INSTALL) README $(DESTDIR)/usr/share/doc/olsr-viz-lite
+	$(INSTALL) index.html $(DESTDIR)/usr/share/olsr-viz-lite
+	$(INSTALL) olsr-viz.js $(DESTDIR)/usr/share/olsr-viz-lite/resources
+	$(INSTALL_DIR) olsr-viz $(DESTDIR)/usr/share/olsr-viz-lite/resources
+	$(INSTALL_EXEC) *.sh $(DESTDIR)/usr/share/olsr-viz-lite/cgi-bin
+	$(INSTALL_EXEC) self_serve.py $(DESTDIR)/usr/share/olsr-viz-lite
 
 module: install
 	dir2xzm $(DESTDIR) $(MODULEDIR)/$(PRGNAM)$(VERSION)-$(ARCH)-$(BYZBUILD).$(MODEXT)
 
 clean:
 	# Do *not* remove $(DESTDIR)! If the build is for a monolithic module that will remove everything from every build.
-	$(CLEAN) $(DESTDIR)/usr/share/doc/olsr-viz
-	$(CLEAN) $(DESTDIR)/opt/olsr-viz-lite
+	$(CLEAN) $(DESTDIR)/usr/share/doc/olsr-viz-lite
+	$(CLEAN) $(DESTDIR)/usr/share/olsr-viz-lite
 	
 dist-clean: clean
 	$(CLEAN) $(MODULEDIR)/$(PRGNAM)$(VERSION)-$(ARCH)-$(BYZBUILD).$(MODEXT)
